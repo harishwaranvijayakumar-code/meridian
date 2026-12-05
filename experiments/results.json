@@ -1,0 +1,39 @@
+{
+  "timestamp": "2026-12-05T03:54:38.051Z",
+  "config": {
+    "totalRequests": 200,
+    "concurrency": 16,
+    "hotKeySkewProb": 0.75,
+    "epsilon": 0.25
+  },
+  "unbounded": {
+    "strategy": "Unbounded Hash Ring",
+    "requests": 200,
+    "peakAvgSkewRatio": 3.18,
+    "maxShardConcurrency": 16,
+    "spilloverRedirects": 0,
+    "p50LatencyMs": 495,
+    "p95LatencyMs": 500,
+    "p99LatencyMs": 504
+  },
+  "bounded": {
+    "strategy": "Meridian Bounded (1+ε)",
+    "requests": 200,
+    "peakAvgSkewRatio": 1.14,
+    "maxShardConcurrency": 5,
+    "spilloverRedirects": 112,
+    "p50LatencyMs": 28,
+    "p95LatencyMs": 75,
+    "p99LatencyMs": 76
+  },
+  "scalingMigration": {
+    "action": "ADD_SHARD",
+    "targetNodeId": "shard-node-5",
+    "activeShards": 5,
+    "sampledKeys": 1000,
+    "migratedKeys": 195,
+    "migratedPct": 19.5,
+    "idealTheoryPct": 20,
+    "moduloBaselinePct": 80
+  }
+}

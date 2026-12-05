@@ -1,0 +1,21 @@
+{
+  "name": "meridian",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:proxy": "npm run dev --workspace=@meridian/proxy",
+    "dev:web": "npm run dev --workspace=@meridian/web",
+    "build": "npm run build --workspace=@meridian/web",
+    "start": "npm run start --workspace=@meridian/proxy",
+    "typecheck": "npm run typecheck --workspace=@meridian/proxy && npm run typecheck --workspace=@meridian/web",
+    "test": "npm run test --workspace=@meridian/proxy",
+    "benchmark": "node --import tsx experiments/run-benchmark.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

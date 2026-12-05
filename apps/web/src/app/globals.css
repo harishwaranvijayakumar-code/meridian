@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --bg-abyss: #060d14;
+    --bg-chart: #0b1622;
+    --bg-panel: rgba(11, 22, 34, 0.86);
+    --border-sonar: rgba(56, 189, 248, 0.18);
+    --sonar-mint: #00e5a8;
+    --pelagic-cyan: #38bdf8;
+    --solar-amber: #fbbf24;
+    --thermal-coral: #ff5a5f;
+  }
+
+  body {
+    background-color: var(--bg-abyss);
+    color: #e6f1f8;
+    background-image:
+      radial-gradient(circle at 50% 0%, rgba(56, 189, 248, 0.08), transparent 55%),
+      linear-gradient(rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+    background-size: 100% 100%, 36px 36px, 36px 36px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display), system-ui, sans-serif;
+}
+
+.font-mono-coord {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.sonar-panel {
+  background: linear-gradient(
+    180deg,
+    rgba(13, 27, 42, 0.92) 0%,
+    rgba(8, 17, 27, 0.95) 100%
+  );
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.sonar-subcard {
+  background: rgba(6, 13, 20, 0.72);
+  border: 1px solid rgba(56, 189, 248, 0.13);
+  border-radius: 10px;
+}
+
+.sonar-pill {
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 9999px;
+  transition: all 140ms ease;
+}
+
+.sonar-pill:hover:not(:disabled) {
+  border-color: rgba(0, 229, 168, 0.55);
+  background-color: rgba(56, 189, 248, 0.1);
+}
+
+@keyframes beam-pulse {
+  0% {
+    stroke-dashoffset: 24;
+    opacity: 0.95;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.55;
+  }
+}
+
+.animate-polar-beam {
+  stroke-dasharray: 6 4;
+  animation: beam-pulse 0.65s linear infinite;
+}
